@@ -1,0 +1,36 @@
+create database "SchoolDB";
+
+create schema school;
+
+create table school.students (
+student_id serial primary key,
+name varchar(100) not null,
+dob date
+);
+
+create table school.courses (
+course_id serial primary key,
+course_name varchar(100) not null,
+credits integer
+);
+
+create table school.enrollments (
+enrollment_id serial primary key,
+student_id integer,
+course_id integer,
+grade varchar(1)
+);
+
+alter table school.enrollments
+add constraint enrollments_student
+foreign key (student_id)
+references school.students(student_id);
+
+alter table school.enrollments
+add constraint enrollments_course
+foreign key (course_id)
+references school.courses(course_id);
+
+alter table school.enrollments
+add constraint enrollments_grade
+check (grade in ('A', 'B', 'C', 'D', 'F'));
